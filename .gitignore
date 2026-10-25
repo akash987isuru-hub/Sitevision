@@ -1,0 +1,33 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Environment variables
+.env
+
+# Build files
+dist/
+build/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# XAMPP / SQL local backups
+*.sql~
+
+# Keep local secrets and mail credentials out of the repository
+.env.*
+!.env.example
+
+# User-submitted files and temporary backups
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.bak
+*.backup
+
+# Local exports
+*.rar

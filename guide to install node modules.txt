@@ -1,0 +1,27 @@
+our website (SITEVISON) has 2 folders 
+
+1)Frontend
+2)Backend
+
+To install the node modules both Folders should run npm install and then after npm run dev 
+
+Step 1
+cd backend
+
+Step 2
+
+npm install
+
+Step 3
+npm run dev
+
+
+Step 1
+cd Frontend
+
+Step 2
+
+npm install
+
+Step 3
+npm run dev

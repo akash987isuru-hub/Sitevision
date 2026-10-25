@@ -1,0 +1,17 @@
+SITEVISION FINAL UPDATE VALIDATION
+Date: 18 August 2026
+
+PASS - 17 backend JavaScript files parsed with node --check.
+PASS - 14 frontend JS/JSX source files parsed with the TypeScript JSX parser.
+PASS - construction_db.sql contains exactly 27 CREATE TABLE statements.
+PASS - old unique_accepted_supplier_per_material index is absent from the updated clean database.
+PASS - idx_csqid_project_material_decision allocation index is present.
+PASS - Primary supplier acceptance API/controller/route connected.
+PASS - Backup supplier allocation UI + backend quantity validation present.
+PASS - Accepted Supplier Quotations section present.
+PASS - Project-card Final Project Report Builder present.
+PASS - Completed Final Reports + PDF download present.
+PASS - Supplier Final Material Reports API + Supplier Dashboard section present.
+
+Runtime note:
+The extracted frontend node_modules included in the uploaded ZIP is Windows-oriented/incomplete for this Linux validation environment. Vite production build could not run here because the Linux Rolldown native optional binding is not present. This is an environment/dependency-binary issue, not a JSX parse error. On Windows, run npm install in frontend before npm run build/dev.

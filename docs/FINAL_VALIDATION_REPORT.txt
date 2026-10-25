@@ -1,0 +1,40 @@
+SiteVision Supplier Payment + Delivery Flow - Final Validation
+Date: 2026-08-19
+
+SOURCE
+- Base project: SiteVision(20260819-030257).zip
+- Base database: construction_db(7).sql
+
+IMPLEMENTED FLOW
+- Company supplier final-order creation requires the project to already be active/approved.
+- Supplier final order is created unpaid; supplier delivery is locked.
+- Company pays exact 50% supplier advance from Supplier Payments & Delivery Tracking.
+- Supplier receives a database-backed payment notification.
+- After the advance, supplier can set Preparing Materials / Out for Delivery / Delivered to Site.
+- Delivered to Site creates project/order notifications for Company, Client and Supervisor.
+- Supervisor verifies physical receipt or reports a delivery issue.
+- Verification/issue creates notifications for Company, Client and Supplier.
+- A reported issue can be corrected and re-delivered; a verified item is final/locked.
+- Remaining supplier balance is allowed only after all non-cancelled items are supervisor verified and no issue is open.
+- Final supplier payment marks the order fully paid and notifies the supplier.
+
+DATABASE
+- Full clean database tables: 34
+- Added: supplier_order_payments
+- Added: system_notifications
+- Added supplier_final_orders: payment_status, advance_paid_at, fully_paid_at
+- Added supplier_final_order_items: supplier_delivered_at
+- Full SQL recreates construction_db and contains the uploaded database data plus the new schema.
+- Existing DB upgrade script: database/supplier_payment_delivery_migration.sql
+
+STATIC VALIDATION
+- Backend Node.js syntax: PASS (17 source JS files)
+- Frontend TypeScript JSX parser: PASS (14 JS/JSX source files)
+- Local frontend/backend import paths: PASS (0 missing)
+- Required new API methods/routes: PASS
+- Payment/project/delivery backend guards: PASS
+- SQL structural validation: PASS (34 CREATE TABLE statements, required fields present, FK referenced tables/columns and rough FK types aligned)
+
+ENVIRONMENT LIMITATION
+- A live MariaDB/MySQL import was not executed in the validation container because no MySQL/MariaDB server/client is installed there.
+- A production Vite bundle was not used as the source validation gate because the uploaded node_modules contains platform-specific Windows native packages; source JSX parsing was performed independently.
